@@ -1,143 +1,155 @@
 # Dual-Market AI Trading System
 
-### Python | Financial Technology | Automated Testing | Software Engineering
+**A Python-based trading system engineering portfolio focused on US and Brazilian financial markets.**
 
-An ongoing software engineering project developing a modular Python-based trading system designed for the United States financial markets and Brazil's B3 exchange.
+This repository presents selected, independently testable components from a larger dual-market trading system under development. It demonstrates software architecture, paper-trading execution, risk management, account persistence, market-data validation, backtesting utilities, and automated testing.
 
-The project focuses on reliable market-data processing, simulated trade execution, risk management, portfolio tracking, persistent account state, and automated testing.
+The complete private project contains additional proprietary strategy and intelligence components that are intentionally excluded from this public repository.
 
-**Project status:** Active development — Phase 1: Trading Engine
+## Project Overview
 
-**Trading mode:** Paper trading only. Live trading is disabled.
+The system is designed around two separate market environments:
 
----
+- **US Markets:** NYSE and NASDAQ.
+- **Brazilian Market:** B3 (Bolsa de Valores do Brasil).
 
-## Project Objectives
+The architecture maintains separate market accounts, currencies, risk controls, and market-time handling.
 
-The goal is to develop a structured, extensible trading application capable of supporting two separate financial markets while maintaining independent account balances, market configurations, and risk controls.
+This public repository contains selected engineering components rather than the complete private trading system.
 
-The longer-term vision includes an AI-assisted decision engine, financial intelligence network, and graphical command center.
+## Core Engineering Components
 
-## Technical Architecture
+### Market Data Management
 
-The application is organized into modular components:
-
-| Component | Responsibility |
-|---|---|
-| `config/` | Application and market configuration |
-| `data/` | Market data, providers, and quote validation |
-| `strategies/` | Trading strategy logic |
-| `ai_engine/` | Decision-making infrastructure |
-| `markets/` | US and B3 market components |
-| `brokers/` | Broker integration architecture |
-| `paper_trading/` | Simulated trade execution and persistence |
-| `risk_management/` | Position risk and trading safeguards |
-| `portfolio/` | Account equity and performance tracking |
-| `monitoring/` | Trading dashboard and monitoring |
-| `tests/` | Automated unit tests |
-
-## Implemented Components
-
-The project has developed the following functionality:
-
-- Modular Python application architecture.
-- Separate US and Brazilian market components.
-- Market data provider infrastructure.
+- Market price storage and retrieval.
 - Quote freshness validation.
-- Scalping strategy implementation.
-- Paper-trading simulation engine.
-- Trade history and account state persistence.
-- Stop-loss and take-profit mechanisms.
-- Daily loss tracking and reset logic.
-- Position risk management.
-- Portfolio management.
-- Performance tracking.
-- Command-line monitoring dashboard.
-- Automated unit tests.
+- Candle tracking and normalization.
+- Market-specific timezone handling.
 
-## Engineering and Reliability
+### Paper Trading and Execution
 
-Development emphasizes:
+- Simulated trade execution.
+- Account balance and position management.
+- Entry and exit execution-cost modeling.
+- Stop-loss and take-profit monitoring.
+- Quote validation before execution.
+- Protection against invalid, stale, duplicate, and future-dated quotes.
 
-- Modular and maintainable code.
-- Input validation and error handling.
-- Persistent account state.
-- Automated regression testing.
-- Market data freshness checks.
-- Duplicate trade and candle protection.
-- Independent market configurations.
-- Risk controls and execution safeguards.
+### Risk Management
 
-## Current Development Status
+- Risk-per-trade controls.
+- Maximum position exposure.
+- Daily-loss limits.
+- Market availability controls.
+- Emergency shutdown protection.
+- Live-trading safety restrictions.
 
-The trading engine is under active development.
+### Account Persistence
 
-Current priorities include:
+- Persistent account-state storage.
+- Trade-history management.
+- Account restoration after application restart.
+- Validation of corrupted or invalid account records.
+- Daily-loss tracking across market sessions.
 
-1. Completing integration of the performance tracker.
-2. Verifying emergency-stop enforcement throughout the execution path.
-3. Completing US market-data and paper-execution integration.
-4. Integrating B3 historical market data.
-5. Completing end-to-end testing.
-6. Conducting extended paper-trading validation.
+### Backtesting and Performance Analytics
 
-The automated test suite previously reached 229 passing tests. A fresh test run will be performed as part of the next development milestone.
-
-## Future Development Roadmap
-
-### Phase 2 — JARVIS Command Center
-- Graphical trading dashboard.
-- US and B3 market monitoring.
-- Voice commands.
-- Emergency trading shutdown controls.
-- Portfolio and performance visualization.
-
-### Phase 3 — AI Decision Intelligence
-- Independent Bull/Bear analysis.
-- Market regime detection.
-- Multi-timeframe analysis.
-- Probability calibration.
-- Portfolio intelligence.
-- Predictive event-impact analysis.
-- Historical prediction tracking.
-- Final decision validation.
-
-### Phase 4 — Financial Intelligence Network
-- Financial news and RSS integration.
-- SEC, CVM, and B3 information sources.
-- Company announcements and filings.
-- Government and regulatory information.
-- Macroeconomic data.
-- Connections between events, companies, tickers, and sectors.
-
-### Phase 5 — Validation and Deployment
-- Extended paper-trading trials.
-- Reliability and performance evaluation.
-- Security reviews.
-- Broker integration validation.
-- Controlled deployment assessment.
+- Historical candle normalization.
+- Execution-cost modeling.
+- Performance measurement and analysis.
+- Trade statistics and reporting.
 
 ## Technology Stack
 
-- Python
-- JSON
-- REST API integration
-- Python standard library
-- `unittest`
-- Modular application architecture
+- Python 3
+- Decimal-based financial calculations
+- Object-oriented software architecture
+- Unit testing with Python's `unittest`
+- Market calendar and timezone libraries
+- Persistent JSON-based account and trade records
 
-## Development Philosophy
+## Automated Testing
 
-This project is being developed incrementally, with an emphasis on testing, reliability, maintainability, and controlled integration.
+The public portfolio has completed a full automated test run:
 
-The objective is not simply to build a trading application, but to demonstrate sound software engineering practices through a substantial, evolving project.
+**169 tests passed, with zero failures and zero errors.**
+
+Testing covers market data, quote freshness, candle processing, portfolio management, risk controls, account persistence, paper execution, market-time conversion, and performance analytics.
+
+The test results represent the current public-copy test run and do not constitute certification of the complete private trading system.
+
+## Safety and Trading Restrictions
+
+This repository is configured for demonstration and paper-trading purposes.
+
+- Live trading is disabled by default.
+- Paper execution is disabled by default until explicitly enabled in the demonstration configuration.
+- The emergency-stop control blocks new trade entries.
+- Existing positions can still be managed and closed.
+- B3 execution remains restricted pending the required real-time market-data integration.
+- Example account balances and execution costs are demonstration settings, not production recommendations.
+
+**This repository is not presented as a production-ready trading platform.**
+
+## Project Structure
+
+```text
+dual-market-ai-trading-system/
+├── backtesting/
+│   ├── candle_normalizer.py
+│   ├── cost_model.py
+│   └── performance_analytics.py
+├── config/
+│   ├── __init__.py
+│   └── settings.py
+├── data/
+│   ├── candle_tracker.py
+│   ├── market_data.py
+│   └── quote_freshness.py
+├── markets/
+│   └── market_time.py
+├── paper_trading/
+│   ├── execution_controller.py
+│   └── simulator.py
+├── portfolio/
+│   ├── performance_tracker.py
+│   └── portfolio_manager.py
+├── risk_management/
+│   └── risk_manager.py
+├── tests/
+├── requirements.txt
+└── README.md
+```
+
+## Installation
+
+Clone the repository:
+
+```bash
+git clone https://github.com/josephfcooney/dual-market-ai-trading-system.git
+cd dual-market-ai-trading-system
+```
+
+Install dependencies:
+
+```bash
+python3 -m pip install -r requirements.txt
+```
+
+## Run Automated Tests
+
+```bash
+python3 -m unittest discover -s tests -v
+```
+
+## Development Status
+
+This repository represents a selected public engineering portfolio from a larger ongoing project.
+
+Development priorities include expanding market-data integration, strengthening execution safeguards, improving backtesting capabilities, and continuing automated test coverage.
+
+Additional proprietary strategy and intelligence components remain private.
 
 ---
 
-**Developer:** Joseph F. Cooney
-
-**GitHub:** https://github.com/josephfcooney
-
-**LinkedIn:** https://www.linkedin.com/in/josephfranciscooney
-
-*This repository documents an ongoing software engineering project. Features described in future development phases are planned and are not represented as completed functionality.*
+**Disclaimer:** This project is provided for software engineering demonstration and educational purposes. It is not financial advice, an investment recommendation, or a guarantee of trading performance.

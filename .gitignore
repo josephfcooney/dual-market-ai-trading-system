@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Credentials and private configuration
+.env
+.env.*
+!.env.example
+*secret*
+*credential*
+*.pem
+*.key
+
+# Trading records and local data
+logs/
+account_state.json
+trade_history.json
+*.tmp
+*.temp
+
+# Backups and temporary files
+backups/
+*.bak
+*.backup
+*.before*
+*repair_backup*
+
+# macOS
+.DS_Store
+
+# Test and coverage artifacts
+.coverage
+.pytest_cache/
+htmlcov/
