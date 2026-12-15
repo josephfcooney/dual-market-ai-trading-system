@@ -570,6 +570,7 @@ class AccountPersistenceTests(unittest.TestCase):
 
         self.assertEqual(simulator.daily_loss, Decimal("5"))
         self.assertEqual(simulator.daily_loss_date, "2026-12-01")
+
     def test_overnight_losing_trade_counts_only_toward_new_day(self):
         with patch.object(
             PaperTradingSimulator,
@@ -595,6 +596,56 @@ class AccountPersistenceTests(unittest.TestCase):
         self.assertTrue(result["success"])
         self.assertEqual(simulator.daily_loss, Decimal("2"))
         self.assertEqual(simulator.daily_loss_date, "2026-12-01")
+
+
+    def test_overnight_open_position_counts_unrealized_loss_on_new_day(self):
+
+        with patch.object(
+            PaperTradingSimulator,
+            "get_market_date",
+            return_value="2026-12-01"
+        ):
+            simulator = PaperTradingSimulator("US")
+
+            simulator.cost_model = simulator_module.ExecutionCostModel(
+                fee_rate=Decimal("0"),
+                slippage_rate=Decimal("0")
+            )
+
+            simulator.daily_loss = Decimal("5")
+            simulator.daily_loss_date = "2026-11-30"
+
+            simulator.open_position = {
+                "market": "US",
+                "entry_price": Decimal("100"),
+                "quantity": Decimal("1"),
+                "cost": Decimal("100"),
+                "currency": "USD"
+            }
+
+            simulator.reset_daily_loss_if_new_day()
+
+            effective_loss = simulator.get_effective_daily_loss(
+                Decimal("99.50")
+            )
+
+        self.assertEqual(
+            simulator.daily_loss,
+            Decimal("0")
+        )
+
+        self.assertEqual(
+            simulator.daily_loss_date,
+            "2026-12-01"
+        )
+
+        self.assertIsNotNone(simulator.open_position)
+
+        self.assertEqual(
+            effective_loss,
+            Decimal("0.50")
+        )
+
     def test_new_trade_resets_previous_day_loss_before_risk_check(self):
         with patch.object(
             PaperTradingSimulator,
