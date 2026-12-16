@@ -74,7 +74,7 @@ This public repository contains selected engineering components rather than the 
 
 The public portfolio has completed a full automated test run:
 
-**169 tests passed, with zero failures and zero errors.**
+**174 tests passed, with zero failures and zero errors.**
 
 Testing covers market data, quote freshness, candle processing, portfolio management, risk controls, account persistence, paper execution, market-time conversion, and performance analytics.
 
