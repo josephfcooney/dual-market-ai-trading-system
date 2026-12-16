@@ -1,5 +1,7 @@
 # Dual-Market AI Trading System
 
+![Python Tests](https://github.com/josephfcooney/dual-market-ai-trading-system/actions/workflows/tests.yml/badge.svg)
+
 **A Python-based trading system engineering portfolio focused on US and Brazilian financial markets.**
 
 This repository presents selected, independently testable components from a larger dual-market trading system under development. It demonstrates software architecture, paper-trading execution, risk management, account persistence, market-data validation, backtesting utilities, and automated testing.
