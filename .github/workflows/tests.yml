@@ -14,7 +14,7 @@ permissions:
 
 jobs:
   test:
-    name: Unit tests (Python 3.9)
+    name: Unit tests (Python 3.11)
     runs-on: ubuntu-latest
 
     steps:
