@@ -2,4 +2,3 @@ pytz==2026.6
 pandas_market_calendars==5.1.1
 exchange_calendars==4.2.8
 pandas==1.5.3
-backports.zoneinfo==0.2.1
