@@ -4,7 +4,7 @@
 
 **A Python-based trading system engineering portfolio focused on US and Brazilian financial markets.**
 
-This repository presents selected, independently testable components from a larger dual-market trading system under development. It demonstrates software architecture, paper-trading execution, risk management, account persistence, market-data validation, backtesting utilities, and automated testing.
+This repository presents selected, independently testable components from a larger dual-market trading system under development. It demonstrates software architecture, paper-trading execution, risk management, account persistence, market-data validation, monitoring reliability, backtesting utilities, and automated testing.
 
 The complete private project contains additional proprietary strategy and intelligence components that are intentionally excluded from this public repository.
 
@@ -54,6 +54,13 @@ This public repository contains selected engineering components rather than the 
 - Validation of corrupted or invalid account records.
 - Daily-loss tracking across market sessions.
 
+### Monitoring Reliability
+
+- Recovery from individual monitoring-cycle errors without terminating the loop.
+- Clearing previously published decisions before requesting fresh market data.
+- Publishing new decisions only after a successful fetch and analysis cycle.
+- Validation of monitoring polling intervals.
+
 ### Backtesting and Performance Analytics
 
 - Historical candle normalization.
@@ -76,7 +83,7 @@ The public portfolio has completed a full automated test run:
 
 **174 tests passed, with zero failures and zero errors.**
 
-Testing covers market data, quote freshness, candle processing, portfolio management, risk controls, account persistence, paper execution, market-time conversion, and performance analytics.
+Testing covers market data, quote freshness, candle processing, portfolio management, risk controls, account persistence, paper execution, market-time conversion, monitoring recovery, stale-decision prevention, and performance analytics.
 
 The test results represent the current public-copy test run and do not constitute certification of the complete private trading system.
 
@@ -110,6 +117,8 @@ dual-market-ai-trading-system/
 │   └── quote_freshness.py
 ├── markets/
 │   └── market_time.py
+├── monitoring/
+│   └── reliability.py
 ├── paper_trading/
 │   ├── execution_controller.py
 │   └── simulator.py
@@ -119,6 +128,7 @@ dual-market-ai-trading-system/
 ├── risk_management/
 │   └── risk_manager.py
 ├── tests/
+│   └── test_reliability.py
 ├── requirements.txt
 └── README.md
 ```
