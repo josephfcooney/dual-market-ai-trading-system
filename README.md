@@ -90,6 +90,8 @@ This public repository contains selected engineering components rather than the 
 
 The public portfolio has completed a full automated test run:
 
+**197 tests passed, with zero failures and zero errors.**
+
 Automated testing covers market data, quote freshness, candle processing, portfolio management, risk controls, read-only account snapshots, effective daily-risk monitoring, account persistence, paper execution, market-time conversion, monitoring recovery, stale-decision prevention, and performance analytics.
 
 The test results represent the current public-copy test run and do not constitute certification of the complete private trading system.
