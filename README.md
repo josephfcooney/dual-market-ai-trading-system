@@ -46,6 +46,15 @@ This public repository contains selected engineering components rather than the 
 - Emergency shutdown protection.
 - Live-trading safety restrictions.
 
+### Effective Daily Risk Monitoring
+
+- Read-only account snapshot validation and freshness checks.
+- Separate USD and BRL realized daily-loss calculations.
+- Unrealized-loss estimates using supplied fresh market quotes.
+- Estimated exit fees and slippage included in risk calculations.
+- Explicit unavailable status for stale, invalid, or missing quote policies.
+- No trade execution or modification of persisted account state.
+
 ### Account Persistence
 
 - Persistent account-state storage.
@@ -81,9 +90,7 @@ This public repository contains selected engineering components rather than the 
 
 The public portfolio has completed a full automated test run:
 
-**174 tests passed, with zero failures and zero errors.**
-
-Testing covers market data, quote freshness, candle processing, portfolio management, risk controls, account persistence, paper execution, market-time conversion, monitoring recovery, stale-decision prevention, and performance analytics.
+Automated testing covers market data, quote freshness, candle processing, portfolio management, risk controls, read-only account snapshots, effective daily-risk monitoring, account persistence, paper execution, market-time conversion, monitoring recovery, stale-decision prevention, and performance analytics.
 
 The test results represent the current public-copy test run and do not constitute certification of the complete private trading system.
 
@@ -119,6 +126,8 @@ dual-market-ai-trading-system/
 │   └── market_time.py
 ├── monitoring/
 │   └── reliability.py
+│   ├── account_snapshot.py
+│   └── risk_monitor.py
 ├── paper_trading/
 │   ├── execution_controller.py
 │   └── simulator.py
